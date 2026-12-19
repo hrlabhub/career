@@ -370,6 +370,7 @@ img{max-width:100%;display:block}
       <div class="c-nav-links">
         <a href="#jobs" class="link" data-t="nav_jobs">Open Positions</a>
         <button class="pill-btn" onclick="toggleLang()"><svg class="ic"><use href="#i-globe"/></svg><span class="lang-label">EN</span></button>
+        <a class="pill-btn hidden" id="adminLink" href="#" target="_top" rel="noopener"><svg class="ic"><use href="#i-lock"/></svg><span>Admin</span></a>
       </div>
     </div>
   </nav>
@@ -664,11 +665,16 @@ img{max-width:100%;display:block}
 
     function init() {
       $('year').textContent = new Date().getFullYear();
+      const adminUrl = adminPageUrl();
+      if (adminUrl) { $('adminLink').href = adminUrl; $('adminLink').classList.remove('hidden'); }
       applyI18n();
       const cached = readCache();
       if (cached) render(cached);
       loadData(!!cached);
     }
+
+    // Tombol Admin di kanan atas: menuju .../exec?page=admin
+    function adminPageUrl() { return apiReady() ? API_URL + '?page=admin' : ''; }
 
     function loadData(silent) {
       if (!silent) $('jobList').innerHTML = '<div class="state-box">' + ic('loader-circle', 'spin') + '<p>' + h(t('loading')) + '</p></div>';
@@ -858,6 +864,7 @@ img{max-width:100%;display:block}
     }
 
     init();
+
   </script>
 </body>
 </html>
